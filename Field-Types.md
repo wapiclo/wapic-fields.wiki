@@ -171,13 +171,17 @@ $this->add_control([
   'id'    => 'example_select2',
   'type'  => 'select2',
   'label' => 'Select2',
-  'multiple' => true,
   'options' => [
         'option_1' => 'Option 1',
         'option_2' => 'Option 2',
         'option_3' => 'Option 3',
     ],
   'value' => 'option_1,option_2',
+  'attributes' => [
+       'multiple' => true,
+       'placeholder' => 'Select options...',
+       'allow_clear' => true,
+ ]
 ])
 ```
 
