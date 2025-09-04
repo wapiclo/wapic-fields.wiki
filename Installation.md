@@ -1,5 +1,5 @@
 ## As Composer
-Wapic Fields can be installed through composer.
+Wapic Fields can be installed through composer (recomended).
 
 ```composer require wapiclo/wapic-fields```
 
