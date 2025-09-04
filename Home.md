@@ -62,7 +62,7 @@ Here are examples to help you get started:
 
 - Options Example: [Usage Example](https://github.com/wapiclo/wapic-fields/wiki/Usage?utm_source=chatgpt.com#options-page-example)
 - Metabox Example: [Usage Example](https://github.com/wapiclo/wapic-fields/wiki/Usage?utm_source=chatgpt.com#options-page-example)
-- Taxonomy Example:[Usage Example](https://github.com/wapiclo/wapic-fields/wiki/Usage#taxonomy-example)
+- Taxonomy Example: [Usage Example](https://github.com/wapiclo/wapic-fields/wiki/Usage#taxonomy-example)
 
 ## Field
 You can use various field types provided by Wapic Fields:
