@@ -4,6 +4,7 @@ Here are two examples:
 ## Meta Box Example
 
 Create a custom meta box for the Post edit screen:
+
 ```<?php
 
 if (!defined('ABSPATH')) {
@@ -134,9 +135,14 @@ class Costum_Metabox extends \Wapic_Fields\Field {
     }
 }
 
+// Initialize the meta box
+new Costum_Metabox();
+```
+
 ## How to Use (Meta Box)
 
 To display or retrieve the saved field values, use the default WordPress functions:
+
 ```<?php
 // Inside The Loop
 $sample_text     = get_post_meta(get_the_ID(), '_sample_text', true);
@@ -147,10 +153,6 @@ $sample_textarea = get_post_meta(get_the_ID(), '_sample_textarea', true);
 echo '<p>' . esc_html($sample_text) . '</p>';
 echo '<a href="' . esc_url($sample_url) . '">' . esc_html($sample_url) . '</a>';
 echo '<div>' . esc_html($sample_textarea) . '</div>';
-```
-
-// Initialize the meta box
-new Costum_Metabox();
 ```
 
 ## Options Page Example
