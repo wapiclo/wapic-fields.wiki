@@ -192,7 +192,7 @@ $this->add_control([
 ])
 ```
 
-### 13. Gallery (Upload multiple images)
+### 13. Gallery
 
 ```php
 $this->add_control([
