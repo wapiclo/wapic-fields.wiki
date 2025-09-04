@@ -1,8 +1,151 @@
 ## Usage
 
-### Options Page
-```php
-class CustomOption extends \Wapic_Fields\Field {
+After installation, you can start using Wapic Fields to build custom fields in your WordPress project.
+Here are two examples:
+
+### Meta Box Example
+
+Create a custom meta box for the Post edit screen:
+```<?php
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+class Costum_Metabox extends \Wapic_Fields\Field {
+
+    private $id = 'wapic-fields-metabox';
+
+    public function __construct() {
+        add_action('add_meta_boxes', [$this, 'register']);
+        add_action('save_post', [$this, 'save']);
+        add_action('admin_notices', [$this, 'notices']);
+    }
+
+    /**
+     * Display admin notices for validation errors
+     */
+    public function notices() {
+        if (get_current_screen()->base !== 'post' && get_current_screen()->base !== 'edit') {
+            return;
+        }
+
+        $messages = get_transient("{$this->id}_metabox_messages");
+
+        if ($messages && is_array($messages)) {
+            echo '<div class="notice notice-error is-dismissible">';
+            foreach ($messages as $message) {
+                echo '<p>' . esc_html($message) . '</p>';
+            }
+            echo '</div>';
+            delete_transient("{$this->id}_metabox_messages");
+        }
+    }
+
+    /**
+     * Register the meta box
+     */
+    public function register() {
+        add_meta_box(
+            $this->id,
+            'Wapic Fields Example',
+            [$this, 'render'],
+            'post',
+            'normal',
+            'default'
+        );
+    }
+
+    /**
+     * Render fields inside the meta box
+     */
+    public function render($post) {
+        wp_nonce_field("{$this->id}_metabox_save", "{$this->id}_metabox_nonce");
+
+        $this->start_controls_panel([
+            'type' => 'metabox'
+        ]);
+
+        $this->add_control([
+            'id'    => '_sample_text',
+            'type'  => 'text',
+            'label' => 'Regular Text',
+            'value' => get_post_meta($post->ID, '_sample_text', true),
+        ]);
+
+        $this->add_control([
+            'id'    => '_sample_url',
+            'type'  => 'url',
+            'label' => 'URL',
+            'value' => get_post_meta($post->ID, '_sample_url', true),
+        ]);
+
+        $this->add_control([
+            'id'    => '_sample_textarea',
+            'type'  => 'textarea',
+            'label' => 'Textarea',
+            'value' => get_post_meta($post->ID, '_sample_textarea', true),
+        ]);
+
+        $this->end_controls_panel([
+            'type' => 'metabox'
+        ]);
+    }
+
+    /**
+     * Save meta box data with validation
+     */
+    public function save($post_id) {
+        if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) return;
+        if (!current_user_can('edit_post', $post_id)) return;
+        if (!isset($_POST["{$this->id}_metabox_nonce"]) || !wp_verify_nonce($_POST["{$this->id}_metabox_nonce"], "{$this->id}_metabox_save")) return;
+
+        $fields = [
+            '_sample_text'      => 'text',
+            '_sample_url'       => 'url',
+            '_sample_textarea'  => 'textarea',
+        ];
+
+        $error_message = [];
+
+        foreach ($fields as $key => $type) {
+            if (isset($_POST[$key])) {
+                $value = $_POST[$key];
+                $validation = $this->validate_value($type, $value);
+
+                if (!empty($validation)) {
+                    $error_message[] = $validation;
+                } else {
+                    $sanitized = $this->sanitize_value($type, $value);
+                    update_post_meta($post_id, $key, $sanitized);
+                }
+            } else {
+                if ($type === 'toggle') {
+                    update_post_meta($post_id, $key, 'no');
+                } elseif ($type === 'checkbox') {
+                    update_post_meta($post_id, $key, []);
+                } else {
+                    delete_post_meta($post_id, $key);
+                }
+            }
+        }
+
+        if (!empty($error_message)) {
+            set_transient("{$this->id}_metabox_messages", $error_message, 30);
+        }
+    }
+}
+
+// Initialize the meta box
+new Costum_Metabox();
+```
+
+### Options Page Example
+
+Create a custom options page with Wapic Fields:
+
+```<?php
+class Custom_Option extends \Wapic_Fields\Field {
     private $id = 'wapic-field-option';
 
     public function __construct() {
@@ -12,13 +155,13 @@ class CustomOption extends \Wapic_Fields\Field {
 
     public function register() {
         add_menu_page(
-            'Wapic Fields Example',                // Page title
-            'Wapic Fields',                // Menu title
-            'manage_options',                // Capability
-            $this->id,                 // Menu slug
-            [$this, 'render'],  // Callback
-            'dashicons-admin-generic',       // Icon
-            9999                             // Position
+            'Wapic Fields Example',
+            'Wapic Fields',
+            'manage_options',
+            $this->id,
+            [$this, 'render'],
+            'dashicons-admin-generic',
+            9999
         );
     }
 
@@ -27,53 +170,50 @@ class CustomOption extends \Wapic_Fields\Field {
             'type' => 'option'
         ]);
 
-           $this->add_control([
-            'id'          => '_sample_text',
-            'type'        => 'text',
-            'label'       => 'Regular Text',
-            'value'       => get_option('_sample_text'),
+        $this->add_control([
+            'id'    => '_sample_text',
+            'type'  => 'text',
+            'label' => 'Regular Text',
+            'value' => get_option('_sample_text'),
         ]);
 
         $this->add_control([
-            'id'          => '_sample_url',
-            'type'        => 'url',
-            'label'       => 'URL',
-            'value'       => get_option('_sample_url'),
+            'id'    => '_sample_url',
+            'type'  => 'url',
+            'label' => 'URL',
+            'value' => get_option('_sample_url'),
         ]);
 
         $this->add_control([
-            'id'          => '_sample_textarea',
-            'type'        => 'textarea',
-            'label'       => 'Textarea',
-            'value'       => get_option('_sample_textarea'),
+            'id'    => '_sample_textarea',
+            'type'  => 'textarea',
+            'label' => 'Textarea',
+            'value' => get_option('_sample_textarea'),
         ]);
 
-        $this->end_controls_panel();
+        $this->end_controls_panel([
+            'type' => 'option'
+        ]);
     }
 
-     public function save() {
-        // First, ensure the options exist with autoload = 'no'
+    public function save() {
         $fields = [
             '_sample_text'      => 'text',
             '_sample_url'       => 'url',
             '_sample_textarea'  => 'textarea',
         ];
 
-
         foreach ($fields as $field_name => $field_type) {
             register_setting($this->id, $field_name, [
                 'sanitize_callback' => function ($value, $option = '') use ($field_type, $field_name) {
-                    // Skip validation if the input is hidden
                     if (isset($_POST[$field_name . '_is_hidden']) && $_POST[$field_name . '_is_hidden'] === '1') {
                         return $this->sanitize_value($field_type, $value);
                     }
 
-                    // Get validated value
                     $validation = $this->validate_value($field_type, $value);
 
                     if (!empty($validation)) {
                         add_settings_error($this->id, 'validation_error', $validation, 'error');
-                        // Return the old value to prevent saving invalid data
                         return get_option($field_name, '');
                     } else {
                         return $this->sanitize_value($field_type, $value);
@@ -84,5 +224,5 @@ class CustomOption extends \Wapic_Fields\Field {
     }
 }
 
-new CustomOption();
+new Custom_Option();
 ```
