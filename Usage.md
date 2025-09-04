@@ -1,9 +1,7 @@
-## Usage
-
 After installation, you can start using Wapic Fields to build custom fields in your WordPress project.
 Here are two examples:
 
-### Meta Box Example
+## Meta Box Example
 
 Create a custom meta box for the Post edit screen:
 ```<?php
@@ -136,7 +134,7 @@ class Costum_Metabox extends \Wapic_Fields\Field {
     }
 }
 
-### How to Use (Meta Box)
+## How to Use (Meta Box)
 
 To display or retrieve the saved field values, use the default WordPress functions:
 ```<?php
@@ -155,7 +153,7 @@ echo '<div>' . esc_html($sample_textarea) . '</div>';
 new Costum_Metabox();
 ```
 
-### Options Page Example
+## Options Page Example
 
 Create a custom options page with Wapic Fields:
 
