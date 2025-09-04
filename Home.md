@@ -1,5 +1,3 @@
-# 🚀 Lightweight Custom Fields for WordPress
-
 A lightweight and developer-friendly custom fields system for WordPress.  
 Supports **Options Page, Post Meta, and Taxonomy Term Meta** — built following WordPress standards, without heavy frameworks.
 
