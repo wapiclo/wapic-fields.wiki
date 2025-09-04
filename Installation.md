@@ -3,7 +3,7 @@ Wapic Fields can be installed through composer.
 
 ```composer require wapiclo/wapic-fields```
 
-### As WordPress Plugin
+## As WordPress Plugin
 - Download the installable WordPress plugin zip.
 - Upload and active plugin from **WordPress → Plugins → Add New**
 - After activation, next step is to configure your settings
