@@ -241,6 +241,7 @@ class Custom_Option extends \Wapic_Fields\Field {
 
 new Custom_Option();
 ```
+
 ## How to Use (Options Page)
 
 To display or retrieve the option values, use the default WordPress get_option() function:
@@ -249,6 +250,149 @@ To display or retrieve the option values, use the default WordPress get_option()
 $sample_text     = get_option('_sample_text');
 $sample_url      = get_option('_sample_url');
 $sample_textarea = get_option('_sample_textarea');
+
+// Example output
+echo '<p>' . esc_html($sample_text) . '</p>';
+echo '<a href="' . esc_url($sample_url) . '">' . esc_html($sample_url) . '</a>';
+echo '<div>' . esc_html($sample_textarea) . '</div>';
+```
+
+## Taxonomy Example
+
+Create a custom taxonomy field with Wapic Fields:
+
+```php
+
+class Custom_Taxonomy extends \Wapic_Fields\Field {
+    private $id = 'category';
+
+    public function __construct() {
+        // Add field
+        add_action('category_add_form_fields', array($this, 'add_field'));
+        add_action('category_edit_form_fields', array($this, 'edit_field'));
+
+        // Save field
+        add_action('created_category', array($this, 'save_field'), 10, 2);
+        add_action('edited_category', array($this, 'save_field'), 10, 2);
+
+        // Notices
+        add_action('admin_notices', [$this, 'notices']);
+    }
+
+    /**
+     * Display admin notices for taxonomy
+     */
+    public function notices() {
+
+        // Hanya tampil di halaman taxonomy category
+        if (!isset($_GET['taxonomy']) || $_GET['taxonomy'] !== $this->id) {
+            return;
+        }
+        // Get stored messages
+        $messages = get_transient("{$this->id}_taxonomy_messages");
+
+        if ($messages && is_array($messages)) {
+            echo '<div class="notice notice-error is-dismissible">';
+            foreach ($messages as $message) {
+                echo '<p>' . esc_html($message) . '</p>';
+            }
+            echo '</div>';
+
+            // Clear the transient
+            delete_transient("{$this->id}_taxonomy_messages");
+        }
+    }
+
+    /**
+     * Field for Add Term screen
+     */
+    public function add_field($taxonomy) {
+        $this->render_field();
+    }
+
+    /**
+     * Field for Edit Term screen
+     */
+    public function edit_field($term) {
+        $this->render_field($term->term_id);
+    }
+
+    /**
+     * Common controls
+     */
+    private function render_field($term_id = 0) {
+
+
+        $this->add_control([
+            'id'    => '_sample_text',
+            'type'  => 'text',
+            'label' => 'Regular Text',
+            'value' =>  $term_id ? get_term_meta($term_id, '_sample_text', true) : '',
+        ]);
+
+        $this->add_control([
+            'id'    => '_sample_url',
+            'type'  => 'url',
+            'label' => 'URL',
+            'value' => $term_id ? get_term_meta($term_id, '_sample_url', true) : '',
+        ]);
+
+        $this->add_control([
+            'id'    => '_sample_textarea',
+            'type'  => 'textarea',
+            'label' => 'Textarea',
+            'value' => $term_id ? get_term_meta($term_id, '_sample_textarea', true) : '',
+        ]);
+
+    }
+
+    /**
+     * Save field
+     */
+    public function save_field($term_id, $tt_id) {
+        $fields = [
+            '_sample_text'      => 'text',
+            '_sample_url'       => 'url',
+            '_sample_textarea'  => 'textarea',
+        ];
+
+        $error_message = array();
+
+        foreach ($fields as $key => $type) {
+            if (isset($_POST[$key])) {
+                $value = $_POST[$key];
+                $validation = $this->validate_value($type, $value);
+
+                if (!empty($validation)) {
+                    $error_message[] = $validation;
+                } else {
+                    $sanitized = $this->sanitize_value($type, $value);
+                    update_term_meta($term_id, $key, $sanitized);
+                }
+            } else {
+                delete_term_meta($term_id, $key);
+            }
+        }
+
+        // Simpan semua error sekali saja
+        if (!empty($error_message)) {
+            set_transient("{$this->id}_taxonomy_messages", $error_message, 30);
+        }
+    }
+}
+
+// Init class
+new Custom_Taxonomy();
+```
+
+## How to Use (Taxonomy)
+
+To display or retrieve the taxonomy values, use the default WordPress get_term_meta() function:
+
+```php
+$sample_text     = get_term_meta(get_term_id(), '_sample_text', true);
+$sample_url      = get_term_meta(get_term_id(), '_sample_url', true);
+$sample_textarea = get_term_meta(get_term_id(), '_sample_textarea', true);
 
 // Example output
 echo '<p>' . esc_html($sample_text) . '</p>';
