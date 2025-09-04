@@ -136,6 +136,21 @@ class Costum_Metabox extends \Wapic_Fields\Field {
     }
 }
 
+### How to Use (Meta Box)
+
+To display or retrieve the saved field values, use the default WordPress functions:
+```<?php
+// Inside The Loop
+$sample_text     = get_post_meta(get_the_ID(), '_sample_text', true);
+$sample_url      = get_post_meta(get_the_ID(), '_sample_url', true);
+$sample_textarea = get_post_meta(get_the_ID(), '_sample_textarea', true);
+
+// Example output
+echo '<p>' . esc_html($sample_text) . '</p>';
+echo '<a href="' . esc_url($sample_url) . '">' . esc_html($sample_url) . '</a>';
+echo '<div>' . esc_html($sample_textarea) . '</div>';
+```
+
 // Initialize the meta box
 new Costum_Metabox();
 ```
@@ -225,4 +240,18 @@ class Custom_Option extends \Wapic_Fields\Field {
 }
 
 new Custom_Option();
+```
+## How to Use (Options Page)
+
+To display or retrieve the option values, use the default WordPress get_option() function:
+
+```<?php
+$sample_text     = get_option('_sample_text');
+$sample_url      = get_option('_sample_url');
+$sample_textarea = get_option('_sample_textarea');
+
+// Example output
+echo '<p>' . esc_html($sample_text) . '</p>';
+echo '<a href="' . esc_url($sample_url) . '">' . esc_html($sample_url) . '</a>';
+echo '<div>' . esc_html($sample_textarea) . '</div>';
 ```
