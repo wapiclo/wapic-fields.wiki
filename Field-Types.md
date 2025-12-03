@@ -38,12 +38,11 @@ Wapic_Fields\Field::add_control([
 ## Available Field Types
 
 Below are all the field types supported by Wapic Fields.
-Examples use Field::add_control() in a class; if using the standalone approach, replace Field:: with your Wapic_Fields\Field:: object.
 
 ### 1. Text
 
 ```php
-Field::add_control([
+Wapic_Fields\Field::add_control([
   'id'    => 'example_text',
   'type'  => 'text',
   'label' => 'Text',
@@ -54,7 +53,7 @@ Field::add_control([
 ### 2. Textarea
 
 ```php
-Field::add_control([
+Wapic_Fields\Field::add_control([
   'id'    => 'example_textarea',
   'type'  => 'textarea',
   'label' => 'Text Area',
@@ -65,7 +64,7 @@ Field::add_control([
 ### 3. URL
 
 ```php
-Field::add_control([
+Wapic_Fields\Field::add_control([
   'id'    => 'example_url',
   'type'  => 'url',
   'label' => 'URL',
@@ -76,7 +75,7 @@ Field::add_control([
 ### 4. Email
 
 ```php
-$this->add_control([
+Wapic_Fields\Field::add_control([
   'id'    => 'example_email',
   'type'  => 'text',
   'label' => 'Email',
@@ -87,7 +86,7 @@ $this->add_control([
 ### 5. Number
 
 ```php
-Field::add_control([
+Wapic_Fields\Field::add_control([
   'id'    => 'example_number',
   'type'  => 'number',
   'label' => 'Number',
@@ -98,7 +97,7 @@ Field::add_control([
 ### 6. Phone
 
 ```php
-Field::add_control([
+Wapic_Fields\Field::add_control([
   'id'    => 'example_phone',
   'type'  => 'phone',
   'label' => 'Phone',
@@ -109,7 +108,7 @@ Field::add_control([
 ### 7. Checkbox
 
 ```php
-Field::add_control([
+Wapic_Fields\Field::add_control([
   'id'    => 'example_checkbox',
   'type'  => 'checkbox',
   'label' => 'Checkbox',
@@ -125,7 +124,7 @@ Field::add_control([
 ### 8. Radio
 
 ```php
-Field::add_control([
+Wapic_Fields\Field::add_control([
   'id'    => 'example_radio',
   'type'  => 'radio',
   'label' => 'Radio',
@@ -141,7 +140,7 @@ Field::add_control([
 ### 9. Toggle
 
 ```php
-Field::add_control([
+Wapic_Fields\Field::add_control([
   'id'    => 'example_toggle',
   'type'  => 'toggle',
   'label' => 'Toggle',
@@ -152,7 +151,7 @@ Field::add_control([
 ### 10. Select
 
 ```php
-Field::add_control([
+Wapic_Fields\Field::add_control([
   'id'    => 'example_select',
   'type'  => 'select',
   'label' => 'Select',
@@ -168,7 +167,7 @@ Field::add_control([
 ### 11. Select2
 
 ```php
-Field::add_control([
+Wapic_Fields\Field::add_control([
   'id'    => 'example_select2',
   'type'  => 'select2',
   'label' => 'Select2',
@@ -189,7 +188,7 @@ Field::add_control([
 ### 12. Image
 
 ```php
-Field::add_control([
+Wapic_Fields\Field::add_control([
   'id'    => 'example_image',
   'type'  => 'image',
   'label' => 'Image',
@@ -200,7 +199,7 @@ Field::add_control([
 ### 13. Gallery
 
 ```php
-Field::add_control([
+Wapic_Fields\Field::add_control([
   'id'    => 'example_gallery',
   'type'  => 'gallery',
   'label' => 'Gallery',
@@ -211,7 +210,7 @@ Field::add_control([
 ### 14. File
 
 ```php
-Field::add_control([
+Wapic_Fields\Field::add_control([
   'id'    => 'example_file',
   'type'  => 'file',
   'label' => 'File',
@@ -222,7 +221,7 @@ Field::add_control([
 ### 15. Color
 
 ```php
-Field::add_control([
+Wapic_Fields\Field::add_control([
   'id'    => 'example_color',
   'type'  => 'color',
   'label' => 'Color',
@@ -233,7 +232,7 @@ Field::add_control([
 ### 16. Date
 
 ```php
-Field::add_control([
+Wapic_Fields\Field::add_control([
   'id'    => 'example_date',
   'type'  => 'date',
   'label' => 'Date',
@@ -244,7 +243,7 @@ Field::add_control([
 ### 17. WP Editor
 
 ```php
-Field::add_control([
+Wapic_Fields\Field::add_control([
   'id'    => 'example_wp_editor',
   'type'  => 'wp_editor',
   'label' => 'WP Editor',
