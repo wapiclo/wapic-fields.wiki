@@ -30,8 +30,7 @@ class CustomField{
 You can also create fields directly without extending a class:
 
 ```php
-$field = Wapic_Fields\Field;
-$field::add_control([
+Wapic_Fields\Field::add_control([
    // field definition here
 ]);
 ```
