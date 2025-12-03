@@ -352,8 +352,7 @@ echo '<div>' . esc_html($sample_textarea) . '</div>';
 
 Create a custom taxonomy field with Wapic Fields:
 
-```<?php
-/**
+```/**
  * CustomTaxonomy
  *
  * Example of adding custom fields to taxonomy (Category)
@@ -443,13 +442,6 @@ class Example_Taxonomy {
         ));
 
         Field::add_control(array(
-            'id'    => '_sample_number',
-            'type'  => 'number',
-            'label' => 'Number',
-            'value' => $term_id ? get_term_meta($term_id, '_sample_number', true) : '',
-        ));
-
-        Field::add_control(array(
             'id'    => '_sample_email',
             'type'  => 'email',
             'label' => 'Email',
@@ -457,25 +449,10 @@ class Example_Taxonomy {
         ));
 
         Field::add_control(array(
-            'id'    => '_sample_textarea',
-            'type'  => 'textarea',
-            'label' => 'Textarea',
-            'value' => $term_id ? get_term_meta($term_id, '_sample_textarea', true) : '',
-        ));
-
-        Field::add_control(array(
-            'id'          => '_sample_image',
-            'type'        => 'image',
-            'label'       => 'Image',
-            'description' => 'Upload an image',
-            'value'       => $term_id ? get_term_meta($term_id, '_sample_image', true) : '',
-        ));
-
-        Field::add_control(array(
-            'id'    => '_sample_color',
-            'type'  => 'color',
-            'label' => 'Color',
-            'value' => $term_id ? get_term_meta($term_id, '_sample_color', true) : '',
+            'id'    => '_sample_number',
+            'type'  => 'number',
+            'label' => 'Number',
+            'value' => $term_id ? get_term_meta($term_id, '_sample_number', true) : '',
         ));
     }
 
@@ -487,11 +464,8 @@ class Example_Taxonomy {
         // Field definitions
         $fields = array(
             '_sample_text'     => 'text',
-            '_sample_textarea' => 'textarea',
-            '_sample_image'    => 'image',
-            '_sample_color'    => 'color',
-            '_sample_number'   => 'number',
             '_sample_email'    => 'email',
+            '_sample_number'   => 'number',
         );
 
         $errors = array();
@@ -510,7 +484,6 @@ class Example_Taxonomy {
                     $sanitized = Field::sanitize_value($type, $value);
                     update_term_meta($term_id, $key, $sanitized);
                 }
-
             } else {
                 // Field removed → delete meta
                 delete_term_meta($term_id, $key);
