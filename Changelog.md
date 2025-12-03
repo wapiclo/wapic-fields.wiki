@@ -1,3 +1,10 @@
+### 2.0.0
+- **New:** Refactored field structures by separating each field into its own file for better modularity.
+
+- **New:** Implemented static class usage to simplify field initialization and access.
+
+- **New:** Added an example demonstrating how to store multiple options inside a single array-based option.
+
 ### 1.2.2
 - **Fix:** Corrected default value handling when the option is not set in the database.
 
