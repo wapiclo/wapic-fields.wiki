@@ -5,24 +5,29 @@ This feature is useful for adding **conditional logic** in metaboxes, option pag
 
 In this example, the **URL field** will only appear if the **Toggle field** is set to `yes`.
 
+
 ```php
 // 1. Toggle field
-$this->add_control([
-    'id'    => '_sample_toggle_conditional',
-    'type'  => 'toggle',
-    'label' => 'Toggle Conditional',
-    'value' => 'yes', // initial value
-]);
-
+		Field::add_control(
+			array(
+				'id'    => '_sample_toggle_conditional',
+				'type'  => 'toggle',
+				'label' => esc_html__('Enable Conditional Fields', 'wapic-field'),
+				'value' => get_option('_sample_toggle_conditional'),
+			)
+		);
 // 2. URL field that appears conditionally
-$this->add_control([
-    'id'          => '_sample_url_conditional',
-    'type'        => 'url',
-    'label'       => 'URL Conditional',
-    'description' => 'This URL field is required when the toggle is enabled (value = "yes")',
-    'value'       => 'https://example.com',
-    'condition'   => [
-        'field' => '_sample_toggle_conditional', // the controlling field
-        'value' => 'yes',                        // show this field only if toggle = "yes"
-    ],
-]);
+		Field::add_control(
+			array(
+				'id'          => '_sample_url_conditional',
+				'type'        => 'url',
+				'label'       => esc_html__('Conditional URL', 'wapic-field'),
+				'description' => esc_html__('This field is required when the toggle is enabled.', 'wapic-field'),
+				'value'       => get_option('_sample_url_conditional'),
+				'condition'   => array(
+					'field' => '_sample_toggle_conditional', // the controlling field
+					'value' => 'yes', 				 // show this field only if toggle = "yes"
+				),
+			)
+		);
+```
