@@ -15,11 +15,13 @@ Each field can define the following common attributes:
 
 ### 1. Using a Custom Class
 
-If you are creating a custom class, extend the `\Wapic_Fields\Field` class:
+If you are creating a custom class, use the `\Wapic_Fields\Field` class:
 
 ```php
-class CustomField extends \Wapic_Fields\Field {
-    // Use $this->add_control() to define fields
+use Wapic_Fields\Field;
+
+class CustomField{
+    // Use Field::add_control() to define fields
 }
 ```
 
@@ -28,8 +30,8 @@ class CustomField extends \Wapic_Fields\Field {
 You can also create fields directly without extending a class:
 
 ```php
-$field = new \Wapic_Fields\Field();
-$field->add_control([
+$field = Wapic_Fields\Field;
+$field::add_control([
    // field definition here
 ]);
 ```
@@ -37,12 +39,12 @@ $field->add_control([
 ## Available Field Types
 
 Below are all the field types supported by Wapic Fields.
-Examples use $this->add_control() in a class; if using the standalone approach, replace $this with your $field object.
+Examples use Field::add_control() in a class; if using the standalone approach, replace Field:: with your Wapic_Fields\Field:: object.
 
 ### 1. Text
 
 ```php
-$this->add_control([
+Field::add_control([
   'id'    => 'example_text',
   'type'  => 'text',
   'label' => 'Text',
@@ -53,7 +55,7 @@ $this->add_control([
 ### 2. Textarea
 
 ```php
-$this->add_control([
+Field::add_control([
   'id'    => 'example_textarea',
   'type'  => 'textarea',
   'label' => 'Text Area',
@@ -64,7 +66,7 @@ $this->add_control([
 ### 3. URL
 
 ```php
-$this->add_control([
+Field::add_control([
   'id'    => 'example_url',
   'type'  => 'url',
   'label' => 'URL',
@@ -86,7 +88,7 @@ $this->add_control([
 ### 5. Number
 
 ```php
-$this->add_control([
+Field::add_control([
   'id'    => 'example_number',
   'type'  => 'number',
   'label' => 'Number',
@@ -97,7 +99,7 @@ $this->add_control([
 ### 6. Phone
 
 ```php
-$this->add_control([
+Field::add_control([
   'id'    => 'example_phone',
   'type'  => 'phone',
   'label' => 'Phone',
@@ -108,7 +110,7 @@ $this->add_control([
 ### 7. Checkbox
 
 ```php
-$this->add_control([
+Field::add_control([
   'id'    => 'example_checkbox',
   'type'  => 'checkbox',
   'label' => 'Checkbox',
@@ -124,7 +126,7 @@ $this->add_control([
 ### 8. Radio
 
 ```php
-$this->add_control([
+Field::add_control([
   'id'    => 'example_radio',
   'type'  => 'radio',
   'label' => 'Radio',
@@ -140,7 +142,7 @@ $this->add_control([
 ### 9. Toggle
 
 ```php
-$this->add_control([
+Field::add_control([
   'id'    => 'example_toggle',
   'type'  => 'toggle',
   'label' => 'Toggle',
@@ -151,7 +153,7 @@ $this->add_control([
 ### 10. Select
 
 ```php
-$this->add_control([
+Field::add_control([
   'id'    => 'example_select',
   'type'  => 'select',
   'label' => 'Select',
@@ -167,7 +169,7 @@ $this->add_control([
 ### 11. Select2
 
 ```php
-$this->add_control([
+Field::add_control([
   'id'    => 'example_select2',
   'type'  => 'select2',
   'label' => 'Select2',
@@ -188,7 +190,7 @@ $this->add_control([
 ### 12. Image
 
 ```php
-$this->add_control([
+Field::add_control([
   'id'    => 'example_image',
   'type'  => 'image',
   'label' => 'Image',
@@ -199,7 +201,7 @@ $this->add_control([
 ### 13. Gallery
 
 ```php
-$this->add_control([
+Field::add_control([
   'id'    => 'example_gallery',
   'type'  => 'gallery',
   'label' => 'Gallery',
@@ -210,7 +212,7 @@ $this->add_control([
 ### 14. File
 
 ```php
-$this->add_control([
+Field::add_control([
   'id'    => 'example_file',
   'type'  => 'file',
   'label' => 'File',
@@ -221,7 +223,7 @@ $this->add_control([
 ### 15. Color
 
 ```php
-$this->add_control([
+Field::add_control([
   'id'    => 'example_color',
   'type'  => 'color',
   'label' => 'Color',
@@ -232,7 +234,7 @@ $this->add_control([
 ### 16. Date
 
 ```php
-$this->add_control([
+Field::add_control([
   'id'    => 'example_date',
   'type'  => 'date',
   'label' => 'Date',
@@ -243,7 +245,7 @@ $this->add_control([
 ### 17. WP Editor
 
 ```php
-$this->add_control([
+Field::add_control([
   'id'    => 'example_wp_editor',
   'type'  => 'wp_editor',
   'label' => 'WP Editor',
