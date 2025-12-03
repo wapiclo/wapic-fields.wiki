@@ -1,5 +1,8 @@
-Wapic Fields provides multiple field types to handle different data inputs in WordPress.  
-Each field can define the following common attributes:
+Wapic Fields includes a wide range of field types for handling different data inputs in WordPress.  
+Each field supports a shared set of attributes as shown below.
+
+---
+## Common Field Attributes
 
 | Attribute  | Description                                                       |
 | ---------- | ----------------------------------------------------------------- |
@@ -15,7 +18,7 @@ Each field can define the following common attributes:
 
 ### 1. Using a Custom Class
 
-If you are creating a custom class, use the `\Wapic_Fields\Field` class:
+If you are building fields within your own class, import the Field class:
 
 ```php
 use Wapic_Fields\Field;
@@ -27,7 +30,7 @@ class CustomField{
 
 ### 2. Using the Field Class Directly
 
-You can also create fields directly without extending a class:
+You can also register fields without creating or extending a class by calling the `Field` class directly:
 
 ```php
 Wapic_Fields\Field::add_control([
