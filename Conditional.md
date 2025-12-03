@@ -8,7 +8,7 @@ In this example, the **URL field** will only appear if the **Toggle field** is s
 
 ```php
 // 1. Toggle field
-Field::add_control(
+Wapic_Fields\Field::add_control(
 	array(
 		'id'    => '_sample_toggle_conditional',
 		'type'  => 'toggle',
@@ -18,7 +18,7 @@ Field::add_control(
 );
 
 // 2. URL field that appears conditionally
-Field::add_control(
+Wapic_Fields\Field::add_control(
 	array(
 		'id'          => '_sample_url_conditional',
 		'type'        => 'url',
