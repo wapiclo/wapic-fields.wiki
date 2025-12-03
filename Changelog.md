@@ -1,3 +1,6 @@
+### 2.0.1
+- **Fix:** Error load composer vendor.
+
 ### 2.0.0
 - **New:** Refactored field structures by separating each field into its own file for better modularity.
 
