@@ -1,4 +1,4 @@
-## Register Terms
+## Register Custom Fields on a Taxonomy
 
 Create a custom taxonomy field with Wapic Fields:
 
