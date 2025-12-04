@@ -1,255 +1,310 @@
 Wapic Fields includes a wide range of field types for handling different data inputs in WordPress.  
 Each field supports a shared set of attributes as shown below.
 
----
 ## Common Field Attributes
 
-| Attribute  | Description                                                       |
-| ---------- | ----------------------------------------------------------------- |
-| `id`       | (string) Unique field key. **Required**                           |
-| `type`     | (string) Type of field (see list below). **Required**             |
-| `label`    | (string) Label shown in the admin interface.                      |
-| `value`    | (mixed) Default or stored value (metabox, option, and term meta). |
-| `required` | (bool) Whether the field is required. Default `false`.            |
-| `choices`  | (array) Used for select, select2, radio, checkbox group.          |
-| `desc`     | (string) Description/help text.                                   |
+All field types support these common attributes:
+
+| Attribute    | Type    | Description                                                       | Required |
+|--------------|---------|-------------------------------------------------------------------|----------|
+| `id`         | string  | Unique field identifier/key                                       | Yes      |
+| `type`       | string  | Type of field (see list below)                                    | Yes      |
+| `label`      | string  | Label displayed in the admin interface                            | No       |
+| `value`      | mixed   | Default or stored value (for metabox, option, and term meta)      | No       |
+| `required`   | boolean | Whether the field is required. Default: `false`                   | No       |
+| `choices`    | array   | Options for select, select2, radio, and checkbox fields           | No       |
+| `desc`       | string  | Description or help text displayed below the field                | No       |
+| `condition`  | array   | Conditional logic to show/hide field based on another field       | No       |
+| `attributes` | array   | Additional HTML attributes for the field                          | No       |
 
 ## Initializing Fields
 
-### 1. Using a Custom Class
+There are two ways to initialize fields in Wapic Fields:
 
-If you are building fields within your own class, import the Field class:
+### Method 1: Using a Custom Class
+
+If you're building fields within your own class, import the Field class:
 
 ```php
 use Wapic_Fields\Field;
 
-class CustomField{
-    // Use Field::add_control() to define fields
+class CustomField {
+    public function __construct() {
+        // Use Field::add_control() to define fields
+        Field::add_control([
+            'id'    => 'my_field',
+            'type'  => 'text',
+            'label' => 'My Field',
+        ]);
+    }
 }
 ```
 
-### 2. Using the Field Class Directly
+### Method 2: Using the Field Class Directly
 
-You can also register fields without creating or extending a class by calling the `Field` class directly:
+You can also register fields without creating a class by calling the `Field` class directly:
 
 ```php
 Wapic_Fields\Field::add_control([
-   // field definition here
+    'id'    => 'my_field',
+    'type'  => 'text',
+    'label' => 'My Field',
 ]);
 ```
 
 ## Available Field Types
 
-Below are all the field types supported by Wapic Fields.
+Below are all the field types supported by Wapic Fields with usage examples.
 
 ### 1. Text
 
+Single-line text input field.
+
 ```php
 Wapic_Fields\Field::add_control([
-  'id'    => 'example_text',
-  'type'  => 'text',
-  'label' => 'Text',
-  'value' => 'Sample string',
-])
+    'id'    => 'example_text',
+    'type'  => 'text',
+    'label' => 'Text Field',
+    'value' => 'Sample text',
+]);
 ```
 
 ### 2. Textarea
 
+Multi-line text input field.
+
 ```php
 Wapic_Fields\Field::add_control([
-  'id'    => 'example_textarea',
-  'type'  => 'textarea',
-  'label' => 'Text Area',
-  'value' => 'Sample string',
-])
+    'id'    => 'example_textarea',
+    'type'  => 'textarea',
+    'label' => 'Textarea Field',
+    'value' => 'Sample multi-line text',
+]);
 ```
 
 ### 3. URL
 
+URL input field with built-in validation.
+
 ```php
 Wapic_Fields\Field::add_control([
-  'id'    => 'example_url',
-  'type'  => 'url',
-  'label' => 'URL',
-  'value' => 'https://example.com',
-])
+    'id'    => 'example_url',
+    'type'  => 'url',
+    'label' => 'URL Field',
+    'value' => 'https://example.com',
+]);
 ```
 
 ### 4. Email
 
+Email input field with built-in validation.
+
 ```php
 Wapic_Fields\Field::add_control([
-  'id'    => 'example_email',
-  'type'  => 'text',
-  'label' => 'Email',
-  'value' => 'email@example.com',
-])
+    'id'    => 'example_email',
+    'type'  => 'email',
+    'label' => 'Email Field',
+    'value' => 'email@example.com',
+]);
 ```
 
 ### 5. Number
 
+Numeric input field.
+
 ```php
 Wapic_Fields\Field::add_control([
-  'id'    => 'example_number',
-  'type'  => 'number',
-  'label' => 'Number',
-  'value' => '123456789',
-])
+    'id'    => 'example_number',
+    'type'  => 'number',
+    'label' => 'Number Field',
+    'value' => '123',
+]);
 ```
 
 ### 6. Phone
 
+Phone number input field.
+
 ```php
 Wapic_Fields\Field::add_control([
-  'id'    => 'example_phone',
-  'type'  => 'phone',
-  'label' => 'Phone',
-  'value' => '123456789',
-])
+    'id'    => 'example_phone',
+    'type'  => 'phone',
+    'label' => 'Phone Field',
+    'value' => '+1234567890',
+]);
 ```
 
 ### 7. Checkbox
 
+Checkbox field for multiple selections.
+
 ```php
 Wapic_Fields\Field::add_control([
-  'id'    => 'example_checkbox',
-  'type'  => 'checkbox',
-  'label' => 'Checkbox',
-  'options'  => [
-         'option_1' => 'Option 1',
-         'option_2' => 'Option 2',
-         'option_3' => 'Option 3',
-   ],
-  'value' => 'option_1',
-])
+    'id'      => 'example_checkbox',
+    'type'    => 'checkbox',
+    'label'   => 'Checkbox Field',
+    'options' => [
+        'option_1' => 'Option 1',
+        'option_2' => 'Option 2',
+        'option_3' => 'Option 3',
+    ],
+    'value'   => ['option_1', 'option_2'], // Array of selected values
+]);
 ```
 
 ### 8. Radio
 
+Radio button field for single selection.
+
 ```php
 Wapic_Fields\Field::add_control([
-  'id'    => 'example_radio',
-  'type'  => 'radio',
-  'label' => 'Radio',
-  'options' => [
+    'id'      => 'example_radio',
+    'type'    => 'radio',
+    'label'   => 'Radio Field',
+    'options' => [
         'option_1' => 'Option 1',
         'option_2' => 'Option 2',
         'option_3' => 'Option 3',
     ],
-  'value' => 'option_1',
-])
+    'value'   => 'option_1',
+]);
 ```
 
 ### 9. Toggle
 
+On/off toggle switch.
+
 ```php
 Wapic_Fields\Field::add_control([
-  'id'    => 'example_toggle',
-  'type'  => 'toggle',
-  'label' => 'Toggle',
-  'value' => 'yes', // yes or no
-])
+    'id'    => 'example_toggle',
+    'type'  => 'toggle',
+    'label' => 'Toggle Field',
+    'value' => 'yes', // 'yes' or 'no'
+]);
 ```
 
 ### 10. Select
 
+Standard dropdown select field.
+
 ```php
 Wapic_Fields\Field::add_control([
-  'id'    => 'example_select',
-  'type'  => 'select',
-  'label' => 'Select',
-  'options' => [
+    'id'      => 'example_select',
+    'type'    => 'select',
+    'label'   => 'Select Field',
+    'options' => [
         'option_1' => 'Option 1',
         'option_2' => 'Option 2',
         'option_3' => 'Option 3',
     ],
-  'value' => 'option_1',
-])
+    'value'   => 'option_1',
+]);
 ```
 
 ### 11. Select2
 
+Enhanced select field with search functionality and multiple selection support.
+
 ```php
 Wapic_Fields\Field::add_control([
-  'id'    => 'example_select2',
-  'type'  => 'select2',
-  'label' => 'Select2',
-  'options' => [
+    'id'         => 'example_select2',
+    'type'       => 'select2',
+    'label'      => 'Select2 Field',
+    'options'    => [
         'option_1' => 'Option 1',
         'option_2' => 'Option 2',
         'option_3' => 'Option 3',
     ],
-  'value' => 'option_1,option_2',
-  'attributes' => [
-       'multiple' => true,
-       'placeholder' => 'Select options...',
-       'allow_clear' => true,
- ]
-])
+    'value'      => 'option_1,option_2', // Comma-separated for multiple
+    'attributes' => [
+        'multiple'    => true,
+        'placeholder' => 'Select options...',
+        'allow_clear' => true,
+    ],
+]);
 ```
 
 ### 12. Image
 
+Single image upload field using WordPress Media Library.
+
 ```php
 Wapic_Fields\Field::add_control([
-  'id'    => 'example_image',
-  'type'  => 'image',
-  'label' => 'Image',
-  'value' => 123, // attachment ID
-])
+    'id'    => 'example_image',
+    'type'  => 'image',
+    'label' => 'Image Field',
+    'value' => 123, // WordPress attachment ID
+]);
 ```
 
 ### 13. Gallery
 
+Multiple image upload field using WordPress Media Library.
+
 ```php
 Wapic_Fields\Field::add_control([
-  'id'    => 'example_gallery',
-  'type'  => 'gallery',
-  'label' => 'Gallery',
-  'value' => '123,124,125', // attachment IDs separated by comma
-])
+    'id'    => 'example_gallery',
+    'type'  => 'gallery',
+    'label' => 'Gallery Field',
+    'value' => '123,124,125', // Comma-separated attachment IDs
+]);
 ```
 
 ### 14. File
 
+File upload field using WordPress Media Library.
+
 ```php
 Wapic_Fields\Field::add_control([
-  'id'    => 'example_file',
-  'type'  => 'file',
-  'label' => 'File',
-  'value' => 'https://example.com/file.pdf', // URL
-])
+    'id'    => 'example_file',
+    'type'  => 'file',
+    'label' => 'File Field',
+    'value' => 'https://example.com/file.pdf', // File URL
+]);
 ```
 
 ### 15. Color
 
+Color picker field.
+
 ```php
 Wapic_Fields\Field::add_control([
-  'id'    => 'example_color',
-  'type'  => 'color',
-  'label' => 'Color',
-  'value' => '#000000',
-])
+    'id'    => 'example_color',
+    'type'  => 'color',
+    'label' => 'Color Field',
+    'value' => '#000000',
+]);
 ```
 
 ### 16. Date
 
+Date picker field.
+
 ```php
 Wapic_Fields\Field::add_control([
-  'id'    => 'example_date',
-  'type'  => 'date',
-  'label' => 'Date',
-  'value' => '2025-09-04',
-])
+    'id'    => 'example_date',
+    'type'  => 'date',
+    'label' => 'Date Field',
+    'value' => '2025-09-04', // Format: YYYY-MM-DD
+]);
 ```
 
 ### 17. WP Editor
 
+WordPress rich text editor (TinyMCE).
+
 ```php
 Wapic_Fields\Field::add_control([
-  'id'    => 'example_wp_editor',
-  'type'  => 'wp_editor',
-  'label' => 'WP Editor',
-  'value' => '<p>HTML content here</p>',
-])
+    'id'    => 'example_wp_editor',
+    'type'  => 'wp_editor',
+    'label' => 'WP Editor Field',
+    'value' => '<p>HTML content here</p>',
+]);
 ```
+
+## Next Steps
+
+- Learn how to use fields in [Metaboxes](https://github.com/wapiclo/wapic-fields/wiki/Use-in-Metabox)
+- Learn how to use fields in [Options Pages](https://github.com/wapiclo/wapic-fields/wiki/Use-in-Options-Setting)
+- Learn how to use fields in [Taxonomy Terms](https://github.com/wapiclo/wapic-fields/wiki/Use-in-Taxonomy)
+- Learn about [Conditional Fields](https://github.com/wapiclo/wapic-fields/wiki/Conditional)
