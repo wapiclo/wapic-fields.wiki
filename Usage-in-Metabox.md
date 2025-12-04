@@ -1,3 +1,5 @@
+## Register Metabox
+
 Create a custom meta box for the Post edit screen:
 
 ```<?php
