@@ -1,6 +1,6 @@
 ## Register Custom Fields on a Taxonomy
 
-Create a custom taxonomy field with Wapic Fields:
+Creating a Custom Taxonomy Field with Wapic Fields
 
 ```/**
  * CustomTaxonomy
