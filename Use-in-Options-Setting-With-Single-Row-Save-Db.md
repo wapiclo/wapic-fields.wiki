@@ -1,5 +1,3 @@
-## Options Page Single Row Example
-
 Stores all plugin settings inside a single WordPress option row. This improves performance by reducing database queries, keeps the database clean, and makes the settings easier to manage, cache, export, and remove.
 
 ## Why Store Settings in a Single Option Row?
