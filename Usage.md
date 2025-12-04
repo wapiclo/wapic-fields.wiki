@@ -670,7 +670,7 @@ new OptionsSingleRow();
 
 To retrieve and display settings stored as an array inside a single WordPress option, use the get_option() function.
 
-`
+```
 $settings = get_option( '_example_options_single_row', array() );
 echo !empty($settings['title'])? $settings['title']: '';
-`
+```
