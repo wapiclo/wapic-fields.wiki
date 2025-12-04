@@ -150,7 +150,7 @@ class Example_Taxonomy {
 new Example_Taxonomy();
 ```
 
-## How to Use (Taxonomy)
+## Retrieving Taxonomy Meta Values
 
 To display or retrieve the taxonomy values, use the default WordPress get_term_meta() function:
 
