@@ -1,6 +1,4 @@
-## Register Metabox
-
-Create a custom meta box for the Post edit screen:
+## Register Custom Fields on a Metabox
 
 ```<?php
 
@@ -176,7 +174,7 @@ class Example_Meta {
 new Example_Meta();
 ```
 
-## Get a Value
+## Get a Value from a Metabox
 
 To display or retrieve the saved field values, you can use the default WordPress functions:
 
