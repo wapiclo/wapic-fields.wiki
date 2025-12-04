@@ -1,3 +1,6 @@
+### 2.0.2
+- **Improvement:** Allow HTML in descriptions.
+
 ### 2.0.1
 - **Fix:** Error load composer vendor.
 
