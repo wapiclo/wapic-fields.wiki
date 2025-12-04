@@ -1,20 +1,19 @@
+# Wapic Fields
+
 A lightweight and developer-friendly custom fields system for WordPress.  
-Supports **Options Page, Post Meta, and Taxonomy Term Meta** — built following WordPress standards, without heavy frameworks.
+Supports **Options Pages, Post Meta, and Taxonomy Term Meta** — built following WordPress standards, without heavy frameworks.
 
-Easily add and manage fields like text, select, checkbox, image, gallery, editor, and more with full support for **conditional logic** and **client-side JS validation**.
+Easily add and manage fields like text, select, checkbox, image, gallery, editor, and more with full support for **conditional logic** and **client-side JavaScript validation**.
 
----
 ## Features
 
-- **Lightweight & Simple** – no bloat, just clean custom fields.  
-- **Flexible** – works with post meta, options page, and term meta.  
-- **Conditional Fields** – show, hide, enable, or disable fields dynamically.  
-- **Built-in JS Validation** – user-friendly client-side validation.  
-- **WordPress Standards** – fully compatible and extendable with WP core functions.  
+- **Lightweight & Simple** – No bloat, just clean custom fields
+- **Flexible** – Works seamlessly with post meta, options pages, and term meta
+- **Conditional Fields** – Show, hide, enable, or disable fields dynamically based on other field values
+- **Built-in JS Validation** – User-friendly client-side validation for better UX
+- **WordPress Standards** – Fully compatible and extendable with WordPress core functions
 
----
-
-## Supported Fields
+## Supported Field Types
 
 Wapic Fields provides the following field types for WordPress. This list is for **quick reference**:
 
@@ -36,42 +35,61 @@ Wapic Fields provides the following field types for WordPress. This list is for 
 16. **Date** – Date picker  
 17. **WP Editor** – WordPress rich text editor
 
----
-
-## Why Use This?
+## Why Use Wapic Fields?
 
 Unlike bulky frameworks, this project focuses on being:
 
-- **Fast** → lightweight and minimal.  
-- **Native** → built the WordPress way.  
-- **Flexible** → easily extendable by developers.  
+- **Fast** → Lightweight and minimal footprint
+- **Native** → Built the WordPress way, following best practices
+- **Flexible** → Easily extendable by developers
 
 Perfect for **theme & plugin developers** who want powerful custom fields without unnecessary overhead.
 
----
 ## Installation
-There are multiple ways to install Wapic Fields:
-- Instalasion via composer ```composer require wapiclo/wapic-fields```
-- As a WordPress Plugin
-[Installation instructions](https://github.com/wapiclo/wapic-fields/wiki/Installation?utm_source=chatgpt.com#as-wordpress-plugin)
-- Include via File
-[Include instructions](https://github.com/wapiclo/wapic-fields/wiki/Installation?utm_source=chatgpt.com#as-wordpress-plugin)
 
-## For Usage
+There are multiple ways to install Wapic Fields:
+
+### Via Composer (Recommended)
+```bash
+composer require wapiclo/wapic-fields
+```
+
+### As a WordPress Plugin
+[View installation instructions](https://github.com/wapiclo/wapic-fields/wiki/Installation#as-wordpress-plugin)
+
+### Include via File
+[View include instructions](https://github.com/wapiclo/wapic-fields/wiki/Installation#as-theme-and-plugin-include)
+
+## Usage Examples
+
 Here are examples to help you get started:
 
-- Options Example: [Usage Example](https://github.com/wapiclo/wapic-fields/wiki/Usage?utm_source=chatgpt.com#options-page-example)
-- Metabox Example: [Usage Example](https://github.com/wapiclo/wapic-fields/wiki/Usage?utm_source=chatgpt.com#options-page-example)
-- Taxonomy Example: [Usage Example](https://github.com/wapiclo/wapic-fields/wiki/Usage#taxonomy-example)
+- **Options Page Example**: [View Documentation](https://github.com/wapiclo/wapic-fields/wiki/Use-in-Options-Setting)
+- **Metabox Example**: [View Documentation](https://github.com/wapiclo/wapic-fields/wiki/Use-in-Metabox)
+- **Taxonomy Example**: [View Documentation](https://github.com/wapiclo/wapic-fields/wiki/Use-in-Taxonomy)
 
-## Field
-You can use various field types provided by Wapic Fields:
-[Field Types Documentation](https://github.com/wapiclo/wapic-fields/wiki/Field-Types?utm_source=chatgpt.com)
+## Field Types Documentation
 
-## Example
+You can use various field types provided by Wapic Fields:  
+[View Field Types Documentation](https://github.com/wapiclo/wapic-fields/wiki/Field-Types)
 
-We provide examples for Meta, Options, and Term Meta. The example files are included in the Examples/ folder.
+## Loading Examples
 
-To load the examples in the WordPress admin, add the following code to your main theme, plugin file or wp-config.php:
+We provide complete examples for Meta, Options, and Term Meta. The example files are included in the `Examples/` folder.
 
-`define('WAPIC_FIELDS_LOAD_EXAMPLES', true);`
+To load the examples in the WordPress admin, add the following code to your theme's `functions.php`, plugin file, or `wp-config.php`:
+
+```php
+define('WAPIC_FIELDS_LOAD_EXAMPLES', true);
+```
+
+## Documentation
+
+- [Installation Guide](https://github.com/wapiclo/wapic-fields/wiki/Installation)
+- [Field Types](https://github.com/wapiclo/wapic-fields/wiki/Field-Types)
+- [Use in Metabox](https://github.com/wapiclo/wapic-fields/wiki/Use-in-Metabox)
+- [Use in Options Setting](https://github.com/wapiclo/wapic-fields/wiki/Use-in-Options-Setting)
+- [Use in Taxonomy](https://github.com/wapiclo/wapic-fields/wiki/Use-in-Taxonomy)
+- [Conditional Fields](https://github.com/wapiclo/wapic-fields/wiki/Conditional)
+- [Displaying Tabs](https://github.com/wapiclo/wapic-fields/wiki/Displaying-Tabs)
+- [Changelog](https://github.com/wapiclo/wapic-fields/wiki/Changelog)
