@@ -176,7 +176,7 @@ class Example_Meta {
 new Example_Meta();
 ```
 
-## Get a Value from a Metabox
+## Get a Value
 
 To display or retrieve the saved field values, you can use the default WordPress functions:
 
