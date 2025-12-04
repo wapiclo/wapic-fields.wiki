@@ -672,5 +672,29 @@ To retrieve and display settings stored as an array inside a single WordPress op
 
 ```
 $settings = get_option( '_example_options_single_row', array() );
+
 echo !empty($settings['title'])? $settings['title']: '';
 ```
+### Retrieving Values from a Single Option Row
+
+To simplify accessing values stored inside an option array, you can use a custom helper function like the example below:
+
+```php
+if ( ! function_exists( 'wapic_field_get_option' ) ) {
+    function wapic_field_get_option( $option_name, $default = null ) {
+        // Replace this with the option ID you used when saving the data
+        $options = get_option( '_example_options_single_row', array() );
+        
+        return isset( $options[ $option_name ] ) ? $options[ $option_name ] : $default;
+    }
+}
+```
+Make sure to replace _example_options_single_row with the actual option ID you used when storing the settings.
+
+**Usage Example**
+
+Once the helper function is available, you can retrieve any value simply by calling the option key:
+
+`wapic_field_get_option( 'title', 'default' );`
+
+This will return the value of title if it exists, or 'default' if the key is not found.
