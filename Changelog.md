@@ -1,3 +1,6 @@
+### 2.0.3
+- **Fix:** Backward Incompatible for PHP 7.4 
+
 ### 2.0.2
 - **Improvement:** Allow HTML in descriptions.
 
