@@ -1,3 +1,5 @@
+### 2.0.4
+- **Fix:** improve price comparison validation to only run when sale price is filled.
 ### 2.0.3
 - **Fix:** Backward Incompatible for PHP 7.4 
 
