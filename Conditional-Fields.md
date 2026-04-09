@@ -175,8 +175,7 @@ You can have multiple fields that depend on the same controlling field:
 ```php
 <?php
 // Controlling field
-	Wapic_Fields\Field::add_control(
-
+		Wapic_Fields\Field::add_control(
 			array(
 				'id'        => '_feature_color',
 				'type'      => 'color',
