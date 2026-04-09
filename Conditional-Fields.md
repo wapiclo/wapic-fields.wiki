@@ -175,42 +175,33 @@ You can have multiple fields that depend on the same controlling field:
 ```php
 <?php
 // Controlling field
-Wapic_Fields\Field::add_control(
-    array(
-        'id'    => '_enable_features',
-        'type'  => 'toggle',
-        'label' => esc_html__( 'Enable Advanced Features', 'wapic-field' ),
-        'value' => get_option( '_enable_features' ),
-    )
-);
+	Wapic_Fields\Field::add_control(
 
-// First conditional field
-Wapic_Fields\Field::add_control(
-    array(
-        'id'        => '_feature_color',
-        'type'      => 'color',
-        'label'     => esc_html__( 'Feature Color', 'wapic-field' ),
-        'value'     => get_option( '_feature_color' ),
-        'condition' => array(
-            'field' => '_enable_features',
-            'value' => 'yes',
-        ),
-    )
-);
-
-// Second conditional field
-Wapic_Fields\Field::add_control(
-    array(
-        'id'        => '_feature_text',
-        'type'      => 'text',
-        'label'     => esc_html__( 'Feature Text', 'wapic-field' ),
-        'value'     => get_option( '_feature_text' ),
-        'condition' => array(
-            'field' => '_enable_features',
-            'value' => 'yes',
-        ),
-    )
-);
+			array(
+				'id'        => '_feature_color',
+				'type'      => 'color',
+				'label'     => esc_html__('Feature Color', 'wapic-field'),
+				'value'     => get_option('_feature_color'),
+				'condition' => array(
+					'relation' => 'AND', // Opsional, defaultnya 'AND'
+					array(
+						'field'    => 'tipe_produk',
+						'value'    => 'digital',
+						'operator' => '=='
+					),
+					array(
+						'field'    => 'stok',
+						'value'    => 0,
+						'operator' => '>'
+					),
+					array(
+						'field' => 'category',
+						'value' => ['featured', 'new'],
+						'operator' => 'IN'
+					)
+				),
+			)
+		);
 ```
 
 ## Using in Metaboxes
