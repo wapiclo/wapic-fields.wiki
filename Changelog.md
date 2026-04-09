@@ -1,3 +1,10 @@
+### 2.1.0
+- **Multi-Conditional Logic**: Added support for complex conditional logic using `AND` / `OR` relations (similar to Carbon Fields).
+- **Cascading Logic**: Improved script to handle deeply nested field dependencies (A -> B -> C).
+- **Heading Field Type**: New field type for section titles with border-underneath styling.
+- **Separator Field Type**: New field type for horizontal line dividers (replaces `divider`).
+- **Required Hidden Handling**: Improved JavaScript validation to automatically disable hidden conditional fields, preventing them from blocking form submission.
+
 ### 2.0.4
 - **Fix:** improve price comparison validation to only run when sale price is filled.
 ### 2.0.3
