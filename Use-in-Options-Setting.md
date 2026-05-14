@@ -244,6 +244,39 @@ Common parent slugs:
 - `'tools.php'` - Tools
 - `'edit.php'` - Posts
 
+### Side & Top Tab Layouts
+
+You can customize the tab navigation layout using the `layout` parameter in the `start_controls_section` function.
+
+#### Top Tabs (Default)
+Tabs appear horizontally at the top of the panel.
+```php
+\Wapic_Fields\Field::start_controls_section(
+    array(
+        'general' => 'General Settings',
+        'style'   => 'Style Settings',
+    ),
+    array(
+        'layout' => 'top', // Horizontal layout at the top
+    )
+);
+```
+
+#### Side Tabs (Sidebar)
+Tabs appear vertically on the left side, ideal for settings with many categories.
+```php
+\Wapic_Fields\Field::start_controls_section(
+    array(
+        'account'  => 'My Account',
+        'security' => 'Security',
+        'billing'  => 'Billing',
+    ),
+    array(
+        'layout' => 'left', // Vertical layout on the left sidebar
+    )
+);
+```
+
 ## Advanced: Storing Options in a Single Row
 
 For better performance and cleaner database structure, you can store all options in a single database row as an array.
