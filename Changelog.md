@@ -1,3 +1,10 @@
+### 2.2.0 - 2026-05-14
+- **Added Slider Number Field**: Interactive numeric input control using a slider.
+- **Added Image Select Field**: Allows users to select options using visual images or icons.
+- **Added Code Editor Field**: Professional code editor with syntax highlighting using WordPress core libraries (CodeMirror).
+- **Added Tab Layout Options**: Supports navigation tab placement at the top (`top`) or on the side (`left`).
+- **Added FOUC Fix**: Resolved "Flash of Unstyled Content" for toggles and other UI elements by moving CSS enqueuing to the header.
+
 ### 2.1.0
 - **Multi-Conditional Logic**: Added support for complex conditional logic using `AND` / `OR` relations (similar to Carbon Fields).
 - **Heading Field Type**: New field type for section titles with border-underneath styling.
