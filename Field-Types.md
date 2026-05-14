@@ -1,3 +1,5 @@
+# Field Types
+
 Wapic Fields includes a wide range of field types for handling different data inputs in WordPress.  
 Each field supports a shared set of attributes as shown below.
 
@@ -5,17 +7,17 @@ Each field supports a shared set of attributes as shown below.
 
 All field types support these common attributes:
 
-| Attribute    | Type    | Description                                                       | Required |
-|--------------|---------|-------------------------------------------------------------------|----------|
-| `id`         | string  | Unique field identifier/key                                       | Yes      |
-| `type`       | string  | Type of field (see list below)                                    | Yes      |
-| `label`      | string  | Label displayed in the admin interface                            | No       |
-| `value`      | mixed   | Default or stored value (for metabox, option, and term meta)      | No       |
-| `required`   | boolean | Whether the field is required. Default: `false`                   | No       |
-| `choices`    | array   | Options for select, select2, radio, and checkbox fields           | No       |
-| `desc`       | string  | Description or help text displayed below the field                | No       |
-| `condition`  | array   | Conditional logic to show/hide field based on another field       | No       |
-| `attributes` | array   | Additional HTML attributes for the field                          | No       |
+| Attribute | Type | Description | Required |
+| --- | --- | --- | --- |
+| `id` | string | Unique field identifier/key | Yes |
+| `type` | string | Type of field (see list below) | Yes |
+| `label` | string | Label displayed in the admin interface | No |
+| `value` | mixed | Default or stored value (for metabox, option, and term meta) | No |
+| `required` | boolean | Whether the field is required. Default: `false` | No |
+| `choices` | array | Options for select, select2, radio, and checkbox fields | No |
+| `desc` | string | Description or help text displayed below the field | No |
+| `condition` | array | Conditional logic to show/hide field based on another field | No |
+| `attributes` | array | Additional HTML attributes for the field | No |
 
 ## Initializing Fields
 
@@ -30,7 +32,6 @@ use Wapic_Fields\Field;
 
 class CustomField {
     public function __construct() {
-        // Use Field::add_control() to define fields
         Field::add_control([
             'id'    => 'my_field',
             'type'  => 'text',
@@ -148,7 +149,7 @@ Wapic_Fields\Field::add_control([
         'option_2' => 'Option 2',
         'option_3' => 'Option 3',
     ],
-    'value'   => ['option_1', 'option_2'], // Array of selected values
+    'value'   => ['option_1', 'option_2'],
 ]);
 ```
 
@@ -215,7 +216,7 @@ Wapic_Fields\Field::add_control([
         'option_2' => 'Option 2',
         'option_3' => 'Option 3',
     ],
-    'value'      => 'option_1,option_2', // Comma-separated for multiple
+    'value'      => 'option_1,option_2',
     'attributes' => [
         'multiple'    => true,
         'placeholder' => 'Select options...',
@@ -259,7 +260,7 @@ Wapic_Fields\Field::add_control([
     'id'    => 'example_file',
     'type'  => 'file',
     'label' => 'File Field',
-    'value' => 'https://example.com/file.pdf', // File URL
+    'value' => 'https://example.com/file.pdf',
 ]);
 ```
 
@@ -299,6 +300,65 @@ Wapic_Fields\Field::add_control([
     'type'  => 'wp_editor',
     'label' => 'WP Editor Field',
     'value' => '<p>HTML content here</p>',
+]);
+```
+
+### 18. Slider
+
+Used for selecting numeric values by dragging a slider.
+
+```php
+Wapic_Fields\Field::add_control([
+    'id'          => 'my_slider_field',
+    'type'        => 'slider',
+    'label'       => 'Select Value',
+    'description' => 'Slide to set the numeric value.',
+    'value'       => get_option('my_slider_field', 50),
+    'attributes'  => [
+        'min'  => 0,   // Minimum value
+        'max'  => 100, // Maximum value
+        'step' => 5,   // Incremental step
+    ],
+]);
+```
+
+### 19. Image Select
+
+Perfect for selecting layouts or design presets visually.
+
+```php
+Wapic_Fields\Field::add_control([
+    'id'      => 'layout_style',
+    'type'    => 'image_select',
+    'label'   => 'Select Layout',
+    'options' => [
+        'grid' => [
+            'label' => 'Grid Layout',
+            'image' => 'https://path-to-image/grid.png',
+        ],
+        'list' => [
+            'label' => 'List Layout',
+            'image' => 'https://path-to-image/list.png',
+        ],
+    ],
+    'value'   => get_option('layout_style', 'grid'),
+]);
+```
+
+### 20. Code Editor
+
+Provides a professional code editor within the admin interface.
+
+```php
+Wapic_Fields\Field::add_control([
+    'id'          => 'custom_html',
+    'type'        => 'code_editor',
+    'label'       => 'Custom HTML',
+    'description' => 'Enter your custom HTML code here.',
+    'value'       => get_option('custom_html', '<p>Hello World</p>'),
+    'attributes'  => [
+        'language' => 'text/html', // Options: text/html, text/css, javascript
+    ],
 ]);
 ```
 
