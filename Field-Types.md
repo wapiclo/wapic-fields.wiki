@@ -362,6 +362,60 @@ Wapic_Fields\Field::add_control([
 ]);
 ```
 
+### 21. Repeater Fields
+
+A repeater lets you create multiple rows of fields from one field definition. Each row uses regular Wapic Fields controls, and the saved value is a nested array.
+
+```php
+$features_field = array(
+    'id'           => 'features',
+    'type'         => 'repeater',
+    'label'        => 'Features',
+    'row_label'    => '{{title}}',
+    'button_label' => 'Add Feature',
+    'sortable'     => true,
+    'min_rows'     => 0,
+    'max_rows'     => 0,
+    'default_rows' => 1,
+    'fields'       => array(
+        array(
+            'id'       => 'title',
+            'type'     => 'text',
+            'label'    => 'Title',
+            'required' => true,
+        ),
+        array(
+            'id'    => 'description',
+            'type'  => 'textarea',
+            'label' => 'Description',
+        ),
+        array(
+            'id'    => 'add_link',
+            'type'  => 'toggle',
+            'label' => 'Add a link',
+        ),
+        array(
+            'id'        => 'link',
+            'type'      => 'url',
+            'label'     => 'Link URL',
+            'condition' => array(
+                'field' => 'add_link',
+                'value' => 'yes',
+            ),
+        ),
+    ),
+);
+
+Field::add_control(
+    array_merge(
+        $features_field,
+        array(
+            'value' => get_option( 'features', array() ),
+        )
+    )
+);
+```
+
 ## Next Steps
 
 - Learn how to use fields in [Metaboxes](https://github.com/wapiclo/wapic-fields/wiki/Use-in-Metabox)
